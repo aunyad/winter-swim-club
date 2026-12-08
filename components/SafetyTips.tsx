@@ -1,7 +1,7 @@
 const TIPS = [
   "Never swim alone. Managed venues have lifeguards or spotters for a reason.",
   "Get in slowly and control your breathing for the first minute.",
-  "Keep early winter swims short. A minute per degree is a common rule of thumb.",
+  "Keep early winter swims short.",
   "Wrap up warm straight after, and sip a hot drink.",
 ];
 
