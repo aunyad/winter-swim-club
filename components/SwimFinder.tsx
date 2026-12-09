@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import DayPicker from "@/components/DayPicker";
 import VenueCard from "@/components/VenueCard";
 import { PLACES } from "@/data/places";
@@ -53,6 +53,14 @@ export default function SwimFinder() {
     heading.scrollIntoView({ block: "start" });
     heading.focus({ preventScroll: true });
   }, [search?.id]);
+
+  // Jump back up to the form and put the cursor in the location field, ready to edit.
+  function editSearch(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    const input = document.getElementById("location");
+    input?.closest(".finder__panel")?.scrollIntoView({ block: "start" });
+    input?.focus({ preventScroll: true });
+  }
 
   const isStale =
     search !== null &&
@@ -108,88 +116,97 @@ export default function SwimFinder() {
   }
 
   return (
-    <section id="find" className="finder section" aria-labelledby="finder-title">
-      <div className="container">
-        <div className="finder__panel">
-          <h2 id="finder-title" className="section__title">
-            Where and when do you want to swim?
-          </h2>
+    <>
+      <section id="find" className="finder section" aria-labelledby="finder-title">
+        <div className="container">
+          <div className="finder__panel">
+            <h2 id="finder-title" className="section__title">
+              Where and when do you want to swim?
+            </h2>
 
-          <form className="finder__form" onSubmit={handleSubmit} noValidate>
-            <div className="field">
-              <label className="field__label" htmlFor="location">
-                Your town or city
-              </label>
-              <div className="location-row">
-                <input
-                  id="location"
-                  className="input"
-                  type="text"
-                  list={placesListId}
-                  autoComplete="address-level2"
-                  placeholder="e.g. Bristol"
-                  value={locationText}
-                  onChange={(event) => setLocationText(event.target.value)}
-                  aria-describedby={error ? "finder-error" : "location-hint"}
-                  aria-invalid={error ? true : undefined}
-                />
-                <button
-                  type="button"
-                  className="button button--ghost"
-                  onClick={useMyLocation}
-                  disabled={locating}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="icon">
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-                  </svg>
-                  {locating ? "Finding you…" : "Use my location"}
-                </button>
+            <form className="finder__form" onSubmit={handleSubmit} noValidate>
+              <div className="field">
+                <label className="field__label" htmlFor="location">
+                  Your town or city
+                </label>
+                <div className="location-row">
+                  <input
+                    id="location"
+                    className="input"
+                    type="text"
+                    list={placesListId}
+                    autoComplete="address-level2"
+                    placeholder="e.g. Bristol"
+                    value={locationText}
+                    onChange={(event) => setLocationText(event.target.value)}
+                    aria-describedby={error ? "finder-error" : "location-hint"}
+                    aria-invalid={error ? true : undefined}
+                  />
+                  <button
+                    type="button"
+                    className="button button--ghost"
+                    onClick={useMyLocation}
+                    disabled={locating}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="icon">
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                    </svg>
+                    {locating ? "Finding you…" : "Use my location"}
+                  </button>
+                </div>
+                <datalist id={placesListId}>
+                  {PLACES.map((place) => (
+                    <option key={place.name} value={place.name} />
+                  ))}
+                </datalist>
+                <p id="location-hint" className="field__hint">
+                  Start typing to pick from the towns and cities we cover.
+                </p>
               </div>
-              <datalist id={placesListId}>
-                {PLACES.map((place) => (
-                  <option key={place.name} value={place.name} />
-                ))}
-              </datalist>
-              <p id="location-hint" className="field__hint">
-                Start typing to pick from the towns and cities we cover.
-              </p>
-            </div>
 
-            <DayPicker selected={days} onChange={setDays} />
+              <DayPicker selected={days} onChange={setDays} />
 
-            <div className="field field--inline">
-              <label className="field__label" htmlFor="radius">
-                Search within
-              </label>
-              <select
-                id="radius"
-                className="input input--select"
-                value={radius}
-                onChange={(event) => setRadius(Number(event.target.value))}
-              >
-                {RADIUS_OPTIONS.map((miles) => (
-                  <option key={miles} value={miles}>
-                    {miles} miles
-                  </option>
-                ))}
-              </select>
-            </div>
+              <div className="field field--inline">
+                <label className="field__label" htmlFor="radius">
+                  Search within
+                </label>
+                <select
+                  id="radius"
+                  className="input input--select"
+                  value={radius}
+                  onChange={(event) => setRadius(Number(event.target.value))}
+                >
+                  {RADIUS_OPTIONS.map((miles) => (
+                    <option key={miles} value={miles}>
+                      {miles} miles
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-            <button type="submit" className="button button--primary button--large">
-              {isStale ? "Update results" : "Find swim venues"}
-            </button>
-          </form>
+              <button type="submit" className="button button--primary button--large">
+                {isStale ? "Update results" : "Find swim venues"}
+              </button>
+            </form>
 
-          <p id="finder-error" className="finder__error" role="alert">
-            {error}
-          </p>
+            <p id="finder-error" className="finder__error" role="alert">
+              {error}
+            </p>
+          </div>
         </div>
+      </section>
 
-        <div className="results">
-          {search && (
-            <>
-              <h3 className="results__title" ref={resultsHeadingRef} tabIndex={-1}>
+      {search && (
+        <section className="results section" aria-labelledby="results-title">
+          <div className="container">
+            <div className="results__header">
+              <h2
+                id="results-title"
+                className="results__title"
+                ref={resultsHeadingRef}
+                tabIndex={-1}
+              >
                 {search.results.length === 0
                   ? "No venues found"
                   : `${search.results.length} ${search.results.length === 1 ? "venue" : "venues"} near ${search.origin.label.toLowerCase() === "your location" ? "you" : search.origin.label}`}
@@ -197,30 +214,36 @@ export default function SwimFinder() {
                   {" "}
                   within {search.radius} miles, open {describeDays(search.days)}
                 </span>
-              </h3>
-              {isStale && (
-                <p className="results__stale" role="status">
-                  You've changed your search. Press <strong>Update results</strong> to refresh
-                  this list.
-                </p>
-              )}
-              {search.results.length === 0 ? (
-                <p className="results__empty">
-                  Try a wider search area or choose more days.
-                </p>
-              ) : (
-                <ul className="results__list">
-                  {search.results.map((result) => (
-                    <li key={result.venue.id}>
-                      <VenueCard result={result} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          )}
-        </div>
-      </div>
-    </section>
+              </h2>
+              <a href="#find" className="button button--ghost results__edit" onClick={editSearch}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="icon">
+                  <path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" />
+                </svg>
+                Edit search
+              </a>
+            </div>
+            {isStale && (
+              <p className="results__stale" role="status">
+                You've changed your search. Press <strong>Update results</strong> to refresh
+                this list.
+              </p>
+            )}
+            {search.results.length === 0 ? (
+              <p className="results__empty">
+                Try a wider search area or choose more days.
+              </p>
+            ) : (
+              <ul className="results__list">
+                {search.results.map((result) => (
+                  <li key={result.venue.id}>
+                    <VenueCard result={result} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
+    </>
   );
 }
