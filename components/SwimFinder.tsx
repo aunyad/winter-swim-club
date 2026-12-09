@@ -54,12 +54,14 @@ export default function SwimFinder() {
     heading.focus({ preventScroll: true });
   }, [search?.id]);
 
-  // Jump back up to the form and put the cursor in the location field, ready to edit.
+  // Jump back up to the form and select the location, so typing a new place replaces it.
   function editSearch(event: MouseEvent<HTMLAnchorElement>) {
     event.preventDefault();
     const input = document.getElementById("location");
-    input?.closest(".finder__panel")?.scrollIntoView({ block: "start" });
-    input?.focus({ preventScroll: true });
+    if (!(input instanceof HTMLInputElement)) return;
+    input.closest(".finder__panel")?.scrollIntoView({ block: "start" });
+    input.focus({ preventScroll: true });
+    input.select();
   }
 
   const isStale =

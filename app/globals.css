@@ -410,6 +410,13 @@ a:hover {
   box-shadow: 0 0 0 4px rgb(8 145 178 / 0.2);
 }
 
+/* Chrome adds its own arrow to inputs with a datalist. It clashes with the select's
+   chevron and opens nothing once a matching place is filled in, so hide it:
+   suggestions still appear as you type, as they do in Firefox. */
+.input::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
+
 .input[aria-invalid="true"] {
   border-color: var(--color-error);
 }
