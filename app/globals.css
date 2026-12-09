@@ -582,6 +582,19 @@ a:hover {
   margin-bottom: 1.5rem;
 }
 
+/* Focus is moved here after each search; the scroll makes it visible, so no ring. */
+.results__title:focus {
+  outline: none;
+}
+
+.results__stale {
+  margin: -0.75rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--color-secondary);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
 .results__meta {
   display: block;
   margin-top: 0.3rem;

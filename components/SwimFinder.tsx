@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import DayPicker from "@/components/DayPicker";
 import VenueCard from "@/components/VenueCard";
 import { PLACES } from "@/data/places";
@@ -11,6 +11,18 @@ const RADIUS_OPTIONS = [10, 25, 50, 100];
 
 type Origin = { lat: number; lng: number; label: string };
 
+type Search = {
+  id: number;
+  origin: Origin;
+  days: Day[];
+  radius: number;
+  results: VenueResult[];
+};
+
+function describeDays(days: Day[]) {
+  return days.length === 0 ? "any day" : days.length === 7 ? "every day" : days.join(", ");
+}
+
 export default function SwimFinder() {
   const placesListId = useId();
   const [locationText, setLocationText] = useState("");
@@ -19,12 +31,34 @@ export default function SwimFinder() {
   const [radius, setRadius] = useState(25);
   const [error, setError] = useState("");
   const [locating, setLocating] = useState(false);
-  const [search, setSearch] = useState<{ origin: Origin; results: VenueResult[] } | null>(null);
+  const [search, setSearch] = useState<Search | null>(null);
+  const resultsHeadingRef = useRef<HTMLHeadingElement>(null);
 
   function runSearch(origin: Origin) {
     setError("");
-    setSearch({ origin, results: searchVenues(origin, days, radius) });
+    setSearch((previous) => ({
+      id: (previous?.id ?? 0) + 1,
+      origin,
+      days,
+      radius,
+      results: searchVenues(origin, days, radius),
+    }));
   }
+
+  // Bring each new set of results into view and move focus to its heading, so it
+  // is obvious the search ran even when the results look the same as before.
+  useEffect(() => {
+    const heading = resultsHeadingRef.current;
+    if (!search || !heading) return;
+    heading.scrollIntoView({ block: "start" });
+    heading.focus({ preventScroll: true });
+  }, [search?.id]);
+
+  const isStale =
+    search !== null &&
+    (locationText.trim() !== search.origin.label ||
+      radius !== search.radius ||
+      days.join() !== search.days.join());
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -72,9 +106,6 @@ export default function SwimFinder() {
       { timeout: 10000 },
     );
   }
-
-  const dayLabel =
-    days.length === 0 ? "any day" : days.length === 7 ? "every day" : days.join(", ");
 
   return (
     <section id="find" className="finder section" aria-labelledby="finder-title">
@@ -146,7 +177,7 @@ export default function SwimFinder() {
             </div>
 
             <button type="submit" className="button button--primary button--large">
-              Find swim venues
+              {isStale ? "Update results" : "Find swim venues"}
             </button>
           </form>
 
@@ -155,18 +186,24 @@ export default function SwimFinder() {
           </p>
         </div>
 
-        <div className="results" aria-live="polite">
+        <div className="results">
           {search && (
             <>
-              <h3 className="results__title">
+              <h3 className="results__title" ref={resultsHeadingRef} tabIndex={-1}>
                 {search.results.length === 0
                   ? "No venues found"
                   : `${search.results.length} ${search.results.length === 1 ? "venue" : "venues"} near ${search.origin.label.toLowerCase() === "your location" ? "you" : search.origin.label}`}
                 <span className="results__meta">
                   {" "}
-                  within {radius} miles, open {dayLabel}
+                  within {search.radius} miles, open {describeDays(search.days)}
                 </span>
               </h3>
+              {isStale && (
+                <p className="results__stale" role="status">
+                  You've changed your search. Press <strong>Update results</strong> to refresh
+                  this list.
+                </p>
+              )}
               {search.results.length === 0 ? (
                 <p className="results__empty">
                   Try a wider search area or choose more days.
