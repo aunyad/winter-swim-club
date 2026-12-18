@@ -1,11 +1,24 @@
+import { useId } from "react";
 import { DAYS, DAY_NAMES, type Day } from "@/lib/types";
 
 interface DayPickerProps {
   selected: Day[];
   onChange: (days: Day[]) => void;
+  legend?: string;
+  hint?: string;
+  /** Inline label and smaller chips, for the filter strip above results. */
+  compact?: boolean;
 }
 
-export default function DayPicker({ selected, onChange }: DayPickerProps) {
+export default function DayPicker({
+  selected,
+  onChange,
+  legend = "Days you want to swim",
+  hint,
+  compact = false,
+}: DayPickerProps) {
+  const hintId = useId();
+
   function toggle(day: Day) {
     onChange(
       selected.includes(day)
@@ -15,22 +28,26 @@ export default function DayPicker({ selected, onChange }: DayPickerProps) {
   }
 
   return (
-    <fieldset className="field day-picker">
-      <legend className="field__label">Days you want to swim</legend>
-      <p className="field__hint" id="days-hint">
-        Leave them all unticked to see any day.
-      </p>
-      <div className="day-picker__options">
+    <fieldset className={`field day-picker${compact ? " day-picker--compact" : ""}`}>
+      <div className="day-picker__header">
+        <legend className="field__label">{legend}</legend>
+        {hint && (
+          <p className="field__hint" id={hintId}>
+            {hint}
+          </p>
+        )}
+      </div>
+      <div className="chips">
         {DAYS.map((day) => (
-          <label key={day} className="day-chip">
+          <label key={day} className="chip">
             <input
               type="checkbox"
-              className="day-chip__input"
+              className="chip__input"
               checked={selected.includes(day)}
               onChange={() => toggle(day)}
-              aria-describedby="days-hint"
+              aria-describedby={hint ? hintId : undefined}
             />
-            <span className="day-chip__label">
+            <span className="chip__label">
               <span aria-hidden="true">{day}</span>
               <span className="visually-hidden">{DAY_NAMES[day]}</span>
             </span>

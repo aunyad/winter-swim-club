@@ -2,14 +2,18 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import DayPicker from "@/components/DayPicker";
+import HeroBackdrop from "@/components/HeroBackdrop";
+import Icon from "@/components/Icon";
 import VenueCard from "@/components/VenueCard";
 import { PLACES } from "@/data/places";
 import { findPlace, searchVenues } from "@/lib/search";
-import type { Day, VenueResult } from "@/lib/types";
+import type { Day, VenueResult, VenueType } from "@/lib/types";
 
 const RADIUS_OPTIONS = [10, 25, 50, 100];
+const WATER_TYPES: VenueType[] = ["Lido", "Lake", "River", "Sea"];
 
 type Origin = { lat: number; lng: number; label: string };
+type WaterFilter = VenueType | "All";
 
 type Search = {
   id: number;
@@ -17,6 +21,8 @@ type Search = {
   days: Day[];
   radius: number;
   results: VenueResult[];
+  /** False when only the filters above the results changed, so focus stays put. */
+  moveFocus: boolean;
 };
 
 function describeDays(days: Day[]) {
@@ -32,25 +38,43 @@ export default function SwimFinder() {
   const [error, setError] = useState("");
   const [locating, setLocating] = useState(false);
   const [search, setSearch] = useState<Search | null>(null);
+  const [water, setWater] = useState<WaterFilter>("All");
   const resultsHeadingRef = useRef<HTMLHeadingElement>(null);
 
   function runSearch(origin: Origin) {
     setError("");
+    setWater("All");
     setSearch((previous) => ({
       id: (previous?.id ?? 0) + 1,
       origin,
       days,
       radius,
       results: searchVenues(origin, days, radius),
+      moveFocus: true,
     }));
+  }
+
+  // Changing days in the filter strip updates the results in place, and the form with them.
+  function changeResultDays(newDays: Day[]) {
+    setDays(newDays);
+    setSearch((previous) =>
+      previous && {
+        ...previous,
+        id: previous.id + 1,
+        days: newDays,
+        results: searchVenues(previous.origin, newDays, previous.radius),
+        moveFocus: false,
+      },
+    );
   }
 
   // Bring each new set of results into view and move focus to its heading, so it
   // is obvious the search ran even when the results look the same as before.
   useEffect(() => {
     const heading = resultsHeadingRef.current;
-    if (!search || !heading) return;
-    heading.scrollIntoView({ block: "start" });
+    if (!search?.moveFocus || !heading) return;
+    // Scroll to the whole strip so "Edit search" above the heading stays in view.
+    (heading.closest(".results") ?? heading).scrollIntoView({ block: "start" });
     heading.focus({ preventScroll: true });
   }, [search?.id]);
 
@@ -117,14 +141,40 @@ export default function SwimFinder() {
     );
   }
 
+  const nearYou = search?.origin.label.toLowerCase() === "your location";
+  const placeName = search && (nearYou ? "you" : search.origin.label);
+  const shown = search?.results.filter(
+    (result) => water === "All" || result.venue.type === water,
+  );
+  const typesFound = WATER_TYPES.filter((type) =>
+    search?.results.some((result) => result.venue.type === type),
+  );
+
   return (
     <>
-      <section id="find" className="finder section" aria-labelledby="finder-title">
-        <div className="container">
-          <div className="finder__panel">
-            <h2 id="finder-title" className="section__title">
-              Where and when do you want to swim?
-            </h2>
+      <section id="find" className="hero" aria-labelledby="hero-title">
+        <div className="hero__banner">
+          <HeroBackdrop />
+          <div className="container hero__intro">
+            <p className="eyebrow">Cold water, warm welcome</p>
+            <h1 id="hero-title" className="hero__title">
+              Find your winter swim
+            </h1>
+            <p className="hero__lead">
+              Discover managed lidos, lakes, rivers and sea swims near you, open on the days that
+              suit you.
+            </p>
+          </div>
+        </div>
+
+        <div className="container finder">
+          <div className="card finder__panel">
+            <header className="finder__header">
+              <h2 className="finder__title">Where and when do you want to swim?</h2>
+              <p className="muted">
+                Every listing is a supervised winter venue with lifeguards or trained spotters.
+              </p>
+            </header>
 
             <form className="finder__form" onSubmit={handleSubmit} noValidate>
               <div className="field">
@@ -132,28 +182,28 @@ export default function SwimFinder() {
                   Your town or city
                 </label>
                 <div className="location-row">
-                  <input
-                    id="location"
-                    className="input"
-                    type="text"
-                    list={placesListId}
-                    autoComplete="address-level2"
-                    placeholder="e.g. Bristol"
-                    value={locationText}
-                    onChange={(event) => setLocationText(event.target.value)}
-                    aria-describedby={error ? "finder-error" : "location-hint"}
-                    aria-invalid={error ? true : undefined}
-                  />
+                  <div className="input-wrap">
+                    <Icon name="pin" />
+                    <input
+                      id="location"
+                      className="input input--icon"
+                      type="text"
+                      list={placesListId}
+                      autoComplete="address-level2"
+                      placeholder="e.g. Bristol"
+                      value={locationText}
+                      onChange={(event) => setLocationText(event.target.value)}
+                      aria-describedby={error ? "finder-error" : "location-hint"}
+                      aria-invalid={error ? true : undefined}
+                    />
+                  </div>
                   <button
                     type="button"
-                    className="button button--ghost"
+                    className="button button--outline"
                     onClick={useMyLocation}
                     disabled={locating}
                   >
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="icon">
-                      <circle cx="12" cy="12" r="4" />
-                      <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-                    </svg>
+                    <Icon name="locate" />
                     {locating ? "Finding you…" : "Use my location"}
                   </button>
                 </div>
@@ -167,29 +217,35 @@ export default function SwimFinder() {
                 </p>
               </div>
 
-              <DayPicker selected={days} onChange={setDays} />
+              <DayPicker
+                selected={days}
+                onChange={setDays}
+                hint="Leave them all unticked to see any day."
+              />
 
-              <div className="field field--inline">
-                <label className="field__label" htmlFor="radius">
-                  Search within
-                </label>
-                <select
-                  id="radius"
-                  className="input input--select"
-                  value={radius}
-                  onChange={(event) => setRadius(Number(event.target.value))}
-                >
-                  {RADIUS_OPTIONS.map((miles) => (
-                    <option key={miles} value={miles}>
-                      {miles} miles
-                    </option>
-                  ))}
-                </select>
+              <div className="finder__submit">
+                <div className="field field--inline">
+                  <label className="field__label" htmlFor="radius">
+                    Search within
+                  </label>
+                  <select
+                    id="radius"
+                    className="input input--select"
+                    value={radius}
+                    onChange={(event) => setRadius(Number(event.target.value))}
+                  >
+                    {RADIUS_OPTIONS.map((miles) => (
+                      <option key={miles} value={miles}>
+                        {miles} miles
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <button type="submit" className="button button--primary">
+                  <Icon name="search" />
+                  {isStale ? "Update results" : "Find swim venues"}
+                </button>
               </div>
-
-              <button type="submit" className="button button--primary button--large">
-                {isStale ? "Update results" : "Find swim venues"}
-              </button>
             </form>
 
             <p id="finder-error" className="finder__error" role="alert">
@@ -199,44 +255,77 @@ export default function SwimFinder() {
         </div>
       </section>
 
-      {search && (
-        <section className="results section" aria-labelledby="results-title">
-          <div className="container">
-            <div className="results__header">
-              <h2
-                id="results-title"
-                className="results__title"
-                ref={resultsHeadingRef}
-                tabIndex={-1}
-              >
-                {search.results.length === 0
-                  ? "No venues found"
-                  : `${search.results.length} ${search.results.length === 1 ? "venue" : "venues"} near ${search.origin.label.toLowerCase() === "your location" ? "you" : search.origin.label}`}
-                <span className="results__meta">
-                  {" "}
-                  within {search.radius} miles, open {describeDays(search.days)}
-                </span>
-              </h2>
-              <a href="#find" className="button button--ghost results__edit" onClick={editSearch}>
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="icon">
-                  <path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" />
-                </svg>
-                Edit search
-              </a>
+      {search && shown && (
+        <section className="results" aria-labelledby="results-title">
+          <div className="results__strip">
+            <div className="container">
+              <div className="results__header">
+                <div className="results__heading">
+                  <a href="#find" className="text-link" onClick={editSearch}>
+                    <Icon name="arrowBack" />
+                    Edit search
+                  </a>
+                  <h2
+                    id="results-title"
+                    className="section__title results__title"
+                    ref={resultsHeadingRef}
+                    tabIndex={-1}
+                  >
+                    {search.results.length === 0
+                      ? `No venues near ${placeName}`
+                      : `Managed venues near ${placeName}`}
+                  </h2>
+                  <p className="muted" role="status">
+                    {search.results.length === 0
+                      ? `None open ${describeDays(search.days)} within ${search.radius} miles`
+                      : `Showing ${shown.length} ${shown.length === 1 ? "venue" : "venues"} within ${search.radius} miles, open ${describeDays(search.days)} · Sorted by distance`}
+                  </p>
+                </div>
+                <p className="criteria">
+                  <Icon name="pin" />
+                  {nearYou ? "Your location" : search.origin.label} · {search.radius} miles
+                </p>
+              </div>
+
+              <div className="results__filters">
+                <DayPicker selected={search.days} onChange={changeResultDays} legend="Days" compact />
+                {typesFound.length > 1 && (
+                  <fieldset className="field day-picker day-picker--compact">
+                    <div className="day-picker__header">
+                      <legend className="field__label">Water</legend>
+                    </div>
+                    <div className="chips">
+                      {(["All", ...typesFound] as WaterFilter[]).map((type) => (
+                        <label key={type} className="chip">
+                          <input
+                            type="radio"
+                            name="water"
+                            className="chip__input"
+                            checked={water === type}
+                            onChange={() => setWater(type)}
+                          />
+                          <span className="chip__label">{type}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+              </div>
             </div>
+          </div>
+
+          <div className="container results__body">
             {isStale && (
               <p className="results__stale" role="status">
                 You've changed your search. Press <strong>Update results</strong> to refresh
                 this list.
               </p>
             )}
-            {search.results.length === 0 ? (
-              <p className="results__empty">
-                Try a wider search area or choose more days.
-              </p>
+            {shown.length === 0 ? (
+              <p className="results__empty">Try a wider search area or choose more days.</p>
             ) : (
               <ul className="results__list">
-                {search.results.map((result) => (
+                {shown.map((result) => (
                   <li key={result.venue.id}>
                     <VenueCard result={result} />
                   </li>

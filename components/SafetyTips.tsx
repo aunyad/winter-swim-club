@@ -1,21 +1,33 @@
-const TIPS = [
-  "Never swim alone. Managed venues have lifeguards or spotters for a reason.",
-  "Get in slowly and control your breathing for the first minute.",
-  "Keep early winter swims short.",
-  "Wrap up warm straight after, and sip a hot drink.",
+import Icon, { type IconName } from "@/components/Icon";
+
+const TIPS: { icon: IconName; text: string }[] = [
+  {
+    icon: "shield",
+    text: "Never swim alone. Managed venues have lifeguards or spotters for a reason.",
+  },
+  { icon: "wind", text: "Get in slowly and control your breathing for the first minute." },
+  { icon: "clock", text: "Keep early winter swims short and listen to how your body feels." },
+  { icon: "cup", text: "Wrap up warm straight after, and sip a hot drink before heading home." },
 ];
 
 export default function SafetyTips() {
   return (
     <section id="safety" className="section" aria-labelledby="safety-title">
-      <div className="container safety">
-        <div className="callout">
-          <h2 id="safety-title" className="section__title">
-            Swim safely this winter
-          </h2>
+      <div className="container container--narrow">
+        <div className="safety">
+          <header className="safety__header">
+            <h2 id="safety-title" className="section__title safety__title">
+              <Icon name="shield" />
+              Swim safely this winter
+            </h2>
+            <p className="safety__kicker">Essential cold-water habits</p>
+          </header>
           <ul className="safety__list">
             {TIPS.map((tip) => (
-              <li key={tip}>{tip}</li>
+              <li key={tip.text} className="safety__tip">
+                <Icon name={tip.icon} />
+                <span>{tip.text}</span>
+              </li>
             ))}
           </ul>
         </div>
