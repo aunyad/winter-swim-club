@@ -475,6 +475,13 @@ h2 {
   text-wrap: pretty;
 }
 
+/* 404 page: the hero scene, filling the space above the footer */
+.not-found {
+  display: grid;
+  align-items: center;
+  min-height: 70vh;
+}
+
 /* ==========================================================================
    Finder form
    ========================================================================== */
