@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Gelasio, Lato, Red_Hat_Mono } from "next/font/google";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import "./globals.css";
 
 const gelasio = Gelasio({ weight: "500", subsets: ["latin"], variable: "--font-gelasio" });
@@ -28,10 +30,18 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
+      data-scroll-behavior="smooth"
       className={`${gelasio.variable} ${lato.variable} ${redHatMono.variable}`}
     >
       {/* Browser extensions (e.g. ColorZilla) add attributes to <body>; ignore those mismatches. */}
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <a className="skip-link" href="#main">
+          Skip to main content
+        </a>
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

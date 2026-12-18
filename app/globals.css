@@ -161,6 +161,7 @@ h2 {
 }
 
 .card__title {
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.005em;
@@ -342,7 +343,8 @@ h2 {
     border-color var(--transition);
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link[aria-current] {
   border-bottom-color: var(--color-primary);
   color: var(--color-primary);
 }
@@ -751,14 +753,15 @@ h2 {
 /* ==========================================================================
    Results
    ========================================================================== */
+/* Keeps the footer near the bottom of the screen when there are few results. */
 .results {
-  border-bottom: 1px solid var(--color-outline-variant);
+  min-height: 70vh;
 }
 
 .results__strip {
   padding-block: 2rem;
   border-bottom: 1px solid var(--color-outline-variant);
-  background: var(--color-surface-low);
+  background: var(--color-teal-wash);
 }
 
 .results__header {
@@ -775,11 +778,6 @@ h2 {
   gap: 0.25rem;
 }
 
-/* Focus is moved here after each search; the scroll makes it visible, so no ring. */
-.results__title:focus {
-  outline: none;
-}
-
 .criteria {
   display: inline-flex;
   align-items: center;
@@ -790,6 +788,12 @@ h2 {
   color: var(--color-on-secondary-tint);
   font-size: 0.8rem;
   font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+
+.criteria:hover {
+  background: var(--color-surface);
 }
 
 .criteria .icon {
@@ -804,7 +808,7 @@ h2 {
   gap: 1rem 2rem;
   margin-top: 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--color-outline-variant);
+  border-top: 1px solid var(--color-teal-outline);
 }
 
 .results__body {
@@ -817,15 +821,10 @@ h2 {
   }
 }
 
-.results__stale {
-  margin-bottom: 1.5rem;
-  padding: 0.75rem 1rem;
-  border-left: 3px solid var(--color-warm-border);
-  border-radius: var(--radius);
-  background: var(--color-warm-tint);
-}
-
 .results__empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
   padding: 2rem 1.5rem;
   border: 1px dashed var(--color-outline);
   border-radius: var(--radius-md);

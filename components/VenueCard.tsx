@@ -18,9 +18,9 @@ export default function VenueCard({ result }: { result: VenueResult }) {
       <div className="venue-card__body">
         <header className="venue-card__header">
           <div>
-            <h3 id={titleId} className="card__title">
+            <h2 id={titleId} className="card__title">
               {venue.name}
-            </h3>
+            </h2>
             <p className="venue-card__meta">
               {venue.type} · {venue.town} ·{" "}
               <span className="mono">

@@ -12,7 +12,9 @@ export const DAY_NAMES: Record<Day, string> = {
   Sun: "Sunday",
 };
 
-export type VenueType = "Lido" | "Lake" | "Sea" | "River";
+export const WATER_TYPES = ["Lido", "Lake", "River", "Sea"] as const;
+
+export type VenueType = (typeof WATER_TYPES)[number];
 
 export interface Session {
   day: Day;

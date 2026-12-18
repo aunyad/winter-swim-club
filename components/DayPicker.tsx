@@ -4,6 +4,8 @@ import { DAYS, DAY_NAMES, type Day } from "@/lib/types";
 interface DayPickerProps {
   selected: Day[];
   onChange: (days: Day[]) => void;
+  /** Form field name, so the form still works before JavaScript loads. */
+  name?: string;
   legend?: string;
   hint?: string;
   /** Inline label and smaller chips, for the filter strip above results. */
@@ -13,6 +15,7 @@ interface DayPickerProps {
 export default function DayPicker({
   selected,
   onChange,
+  name,
   legend = "Days you want to swim",
   hint,
   compact = false,
@@ -42,6 +45,8 @@ export default function DayPicker({
           <label key={day} className="chip">
             <input
               type="checkbox"
+              name={name}
+              value={day}
               className="chip__input"
               checked={selected.includes(day)}
               onChange={() => toggle(day)}
