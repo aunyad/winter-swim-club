@@ -17,7 +17,9 @@ export default function SafetyTips() {
         <div className="safety">
           <header className="safety__header">
             <h2 id="safety-title" className="section__title safety__title">
-              <Icon name="shield" />
+              <span className="icon-disc icon-disc--warm">
+                <Icon name="shield" />
+              </span>
               Swim safely this winter
             </h2>
             <p className="safety__kicker">Essential cold-water habits</p>
@@ -25,7 +27,9 @@ export default function SafetyTips() {
           <ul className="safety__list">
             {TIPS.map((tip) => (
               <li key={tip.text} className="safety__tip">
-                <Icon name={tip.icon} />
+                <span className="icon-disc icon-disc--warm-tint">
+                  <Icon name={tip.icon} />
+                </span>
                 <span>{tip.text}</span>
               </li>
             ))}

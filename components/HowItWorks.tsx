@@ -33,7 +33,9 @@ export default function HowItWorks() {
             <li key={step.title} className="card step">
               <div className="step__top">
                 <span className="step__number">Step {index + 1}</span>
-                <Icon name={step.icon} />
+                <span className="icon-disc">
+                  <Icon name={step.icon} />
+                </span>
               </div>
               <h3 className="card__title">{step.title}</h3>
               <p className="muted">{step.text}</p>

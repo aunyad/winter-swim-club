@@ -1,17 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif, Spline_Sans_Mono } from "next/font/google";
+import { Gelasio, Lato, Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-instrument-serif",
-});
-const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" });
-const splineSansMono = Spline_Sans_Mono({
+const gelasio = Gelasio({ weight: "500", subsets: ["latin"], variable: "--font-gelasio" });
+const lato = Lato({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-lato" });
+const redHatMono = Red_Hat_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
-  variable: "--font-spline-sans-mono",
+  variable: "--font-red-hat-mono",
 });
 
 export const metadata: Metadata = {
@@ -32,7 +28,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      className={`${instrumentSerif.variable} ${instrumentSans.variable} ${splineSansMono.variable}`}
+      className={`${gelasio.variable} ${lato.variable} ${redHatMono.variable}`}
     >
       {/* Browser extensions (e.g. ColorZilla) add attributes to <body>; ignore those mismatches. */}
       <body suppressHydrationWarning>{children}</body>
