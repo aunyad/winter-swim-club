@@ -5,12 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import LogoMark from "@/components/LogoMark";
-
-const NAV_LINKS = [
-  { href: "/#find", label: "Find a swim" },
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/#safety", label: "Swim safely" },
-];
+import { SITE_LINKS } from "@/lib/navigation";
 
 export default function Header() {
   const isFindingSwim = usePathname().startsWith("/venues");
@@ -65,7 +60,7 @@ export default function Header() {
           aria-label="Main"
         >
           <ul className="nav-list">
-            {NAV_LINKS.map((link) => (
+            {SITE_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   className="nav-link"
