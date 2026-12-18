@@ -11,7 +11,7 @@ const NAV_LINKS = [
 ];
 
 export default function Header() {
-  const onResults = usePathname() === "/venues";
+  const isFindingSwim = usePathname().startsWith("/venues");
 
   return (
     <header className="site-header">
@@ -27,7 +27,7 @@ export default function Header() {
                 <Link
                   className="nav-link"
                   href={link.href}
-                  aria-current={onResults && link.href === "/#find" ? "true" : undefined}
+                  aria-current={isFindingSwim && link.href === "/#find" ? "true" : undefined}
                 >
                   {link.label}
                 </Link>

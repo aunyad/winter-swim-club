@@ -139,7 +139,10 @@ export default function VenueResults() {
           <ul className="results__list">
             {results.map((result) => (
               <li key={result.venue.id}>
-                <VenueCard result={result} />
+                <VenueCard
+                  result={result}
+                  href={`/venues/${result.venue.id}?${toQueryString(query)}`}
+                />
               </li>
             ))}
           </ul>

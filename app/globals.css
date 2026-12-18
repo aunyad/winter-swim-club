@@ -989,6 +989,282 @@ h2 {
   background: var(--color-surface-low);
 }
 
+.venue-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.venue-card__link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ==========================================================================
+   Venue page
+   ========================================================================== */
+.venue-hero {
+  padding-block: 1.5rem 2rem;
+  border-bottom: 1px solid var(--color-outline-variant);
+  background: var(--color-teal-wash);
+}
+
+.venue-hero__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.venue-hero__grid {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.venue-scene {
+  display: block;
+  width: 100%;
+  height: clamp(11rem, 45vw, 20rem);
+  border: 1px solid var(--color-teal-outline);
+  border-radius: var(--radius-lg);
+}
+
+.venue-hero__text {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.venue-hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--color-teal-outline);
+  border-radius: var(--radius-full);
+  background: var(--color-secondary-tint);
+  color: var(--color-on-secondary-tint);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pill--plain {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 400;
+}
+
+.pill .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.venue-hero__lead {
+  color: var(--color-muted);
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.venue-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.venue-hero__facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.venue-hero__facts .icon {
+  color: var(--color-primary);
+}
+
+/* Some towns are written "near Bath". */
+.venue-hero__town {
+  display: inline-block;
+}
+
+.venue-hero__town::first-letter {
+  text-transform: uppercase;
+}
+
+.venue-detail {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem;
+  padding-block: 2.5rem 3rem;
+}
+
+.venue-detail__main {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+@media (min-width: 860px) {
+  .venue-hero__grid {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 2rem;
+  }
+
+  .venue-detail {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2rem;
+    padding-block: 4rem;
+  }
+
+  .venue-detail__main {
+    gap: 2rem;
+  }
+
+  .venue-plan {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.panel {
+  padding: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 2rem;
+  }
+}
+
+.panel__title {
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+
+.panel > .panel__title {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.timetable {
+  margin: 0;
+}
+
+.timetable__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.9rem;
+}
+
+.timetable__row + .timetable__row {
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.timetable__row:last-child {
+  padding-bottom: 0;
+}
+
+.timetable dt {
+  font-weight: 700;
+}
+
+.timetable dd {
+  margin: 0;
+  padding: 0.25rem 0.9rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-low);
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.facilities {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+@media (min-width: 560px) {
+  .facilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.facilities__item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-low);
+  font-weight: 700;
+}
+
+.venue-notes {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.venue-notes__link {
+  color: var(--color-warm);
+}
+
+.plan-facts {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+.plan-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.plan-facts dt {
+  color: var(--color-muted);
+}
+
+.plan-facts dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.plan-facts .mono {
+  font-weight: 500;
+}
+
+.venue-plan .button {
+  width: 100%;
+}
+
+.venue-plan__note {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.825rem;
+  text-align: center;
+}
+
 /* ==========================================================================
    How it works
    ========================================================================== */

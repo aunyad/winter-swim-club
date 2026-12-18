@@ -1,17 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import Icon from "@/components/Icon";
+import { describeSupervision, formatDistance, formatPrice } from "@/lib/format";
 import { DAY_NAMES, type VenueResult } from "@/lib/types";
 
-const priceFormatter = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
+interface VenueCardProps {
+  result: VenueResult;
+  /** The venue's own page. */
+  href: string;
+}
 
-export default function VenueCard({ result }: { result: VenueResult }) {
+export default function VenueCard({ result, href }: VenueCardProps) {
   const { venue, distanceMiles, matchingSessions } = result;
   const [showSessions, setShowSessions] = useState(false);
   const sessionsId = useId();
   const titleId = `venue-${venue.id}`;
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${venue.lat},${venue.lng}`;
 
   return (
     <article className="card venue-card" aria-labelledby={titleId}>
@@ -19,27 +24,25 @@ export default function VenueCard({ result }: { result: VenueResult }) {
         <header className="venue-card__header">
           <div>
             <h2 id={titleId} className="card__title">
-              {venue.name}
+              <Link href={href} className="venue-card__link">
+                {venue.name}
+              </Link>
             </h2>
             <p className="venue-card__meta">
               {venue.type} · {venue.town} ·{" "}
-              <span className="mono">
-                {distanceMiles < 1 ? "under 1 mile" : `${distanceMiles.toFixed(1)} miles`}
-              </span>
+              <span className="mono">{formatDistance(distanceMiles)}</span>
             </p>
           </div>
           <p className="venue-card__price">
             <span className="visually-hidden">Price </span>from{" "}
-            <span className="mono">{priceFormatter.format(venue.priceFrom)}</span>
+            <span className="mono">{formatPrice(venue.priceFrom)}</span>
           </p>
         </header>
 
         <p className="muted">{venue.description}</p>
 
         <ul className="tags" aria-label="Safety and facilities">
-          <li className="tag tag--safety">
-            {venue.lifeguarded ? "Lifeguarded" : "Spotters, not lifeguards"}
-          </li>
+          <li className="tag tag--safety">{describeSupervision(venue)}</li>
           {venue.facilities.map((facility) => (
             <li key={facility} className="tag">
               {facility}
@@ -73,15 +76,10 @@ export default function VenueCard({ result }: { result: VenueResult }) {
           {showSessions ? "Hide session times" : "View session times"}
           <span className="visually-hidden"> for {venue.name}</span>
         </button>
-        <a
-          className="button button--primary button--small"
-          href={directionsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Get directions
-          <span className="visually-hidden"> to {venue.name} (opens in a new tab)</span>
-        </a>
+        <Link className="button button--primary button--small" href={href}>
+          View venue
+          <span className="visually-hidden">: {venue.name}</span>
+        </Link>
       </footer>
     </article>
   );
