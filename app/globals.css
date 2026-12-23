@@ -228,7 +228,7 @@ h2 {
   color: #fff;
 }
 
-.button--primary:hover {
+.button--primary:hover:not(:disabled) {
   background: var(--color-primary-hover);
 }
 
@@ -261,14 +261,15 @@ h2 {
   font: inherit;
   font-size: 0.9rem;
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.2em;
   cursor: pointer;
+  transition: text-decoration-color var(--transition);
 }
 
 .text-button:hover,
 .text-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration-color: currentColor;
 }
 
 .text-link .icon {
@@ -361,6 +362,14 @@ h2 {
   background: none;
   color: var(--color-primary);
   cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+/* Only for a mouse: on touch screens the tint would stick after a tap. */
+@media (hover: hover) {
+  .menu-button:hover {
+    background: var(--color-teal-wash);
+  }
 }
 
 .menu-button .icon {
@@ -805,6 +814,11 @@ h2 {
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: #fff;
+}
+
+.chip:hover .chip__input:checked + .chip__label {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
 }
 
 .chip__input:focus-visible + .chip__label {
@@ -1383,6 +1397,35 @@ h2 {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 500;
+}
+
+/* The steps fade in and rise as they scroll into view, in order when side by side.
+   Without support, or with reduced motion or in print, they are simply there. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .step {
+      animation: step-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    @media (min-width: 768px) {
+      .step:nth-child(2) {
+        animation-range: entry 20% entry 80%;
+      }
+
+      .step:nth-child(3) {
+        animation-range: entry 40% entry 100%;
+      }
+    }
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
 }
 
 /* ==========================================================================
