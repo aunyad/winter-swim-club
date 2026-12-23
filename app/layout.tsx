@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Gelasio, Lato, Red_Hat_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Newsletter from "@/components/Newsletter";
 import "./globals.css";
 
 const gelasio = Gelasio({ weight: "500", subsets: ["latin"], variable: "--font-gelasio" });
@@ -40,6 +41,7 @@ export default function RootLayout({
         </a>
         <Header />
         {children}
+        <Newsletter />
         <Footer />
       </body>
     </html>

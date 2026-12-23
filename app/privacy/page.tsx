@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <PolicyPage
       title="Privacy Policy"
       summary="You can use Winter Swim Club without an account, and we don't use analytics, advertising or tracking."
-      updated="18 December 2026"
+      updated="23 December 2026"
     >
       <h2>What you search for</h2>
       <p>
@@ -31,6 +31,17 @@ export default function PrivacyPage() {
         <li>It is not sent to us or added to the web address.</li>
         <li>It is kept in your browser for that tab, and cleared when you close the tab.</li>
         <li>You can withdraw permission at any time in your browser&apos;s settings.</li>
+      </ul>
+
+      <h2 id="newsletter-details">Our newsletter</h2>
+      <p>
+        If you subscribe, we ask for your first name and email address. We use them only to send
+        you the newsletter and address you by name, and only because you asked us to.
+      </p>
+      <ul>
+        <li>We don&apos;t sell your details or use them for anyone else&apos;s marketing.</li>
+        <li>You can change your mind and unsubscribe at any time.</li>
+        <li>We keep your details until you unsubscribe.</li>
       </ul>
 
       <h2>Technical information</h2>

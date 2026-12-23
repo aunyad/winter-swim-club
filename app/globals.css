@@ -369,7 +369,7 @@ h2 {
 }
 
 /* Small screens: the links collapse into a menu that drops over the page. */
-@media (max-width: 599px) {
+@media (max-width: 767px) {
   .menu-button {
     display: grid;
   }
@@ -618,6 +618,12 @@ h2 {
 .field__hint {
   color: var(--color-muted);
   font-size: 0.825rem;
+}
+
+.field__error {
+  color: #93000a;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .field--inline {
@@ -1570,6 +1576,86 @@ h2 {
 @media (min-width: 600px) {
   .policy__facts > div {
     grid-template-columns: 10rem 1fr;
+  }
+}
+
+/* ==========================================================================
+   Newsletter
+   ========================================================================== */
+.newsletter {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--color-outline-variant);
+  background: var(--color-teal-wash);
+}
+
+.newsletter__inner {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.newsletter__intro {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  text-wrap: pretty;
+}
+
+.newsletter__form,
+.newsletter__fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.newsletter__submit {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.newsletter__submit a {
+  color: var(--color-primary);
+  text-underline-offset: 0.2em;
+}
+
+.newsletter__error {
+  margin: 0;
+}
+
+.newsletter__success {
+  align-self: center;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-teal-outline);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Focus only moves here so screen readers announce it. */
+.newsletter__success:focus {
+  outline: none;
+}
+
+@media (min-width: 560px) {
+  .newsletter__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .newsletter__submit {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .newsletter {
+    padding-block: 3rem;
+  }
+
+  .newsletter__inner {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 3rem;
   }
 }
 
