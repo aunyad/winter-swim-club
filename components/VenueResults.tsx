@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import DayPicker from "@/components/DayPicker";
 import Icon from "@/components/Icon";
 import VenueCard from "@/components/VenueCard";
@@ -20,6 +20,7 @@ export default function VenueResults() {
   // The URL updates a moment after a click, so the filters also live in state.
   const [filters, setFilters] = useState({ days: urlQuery.days, water: urlQuery.water });
   const query = { ...urlQuery, ...filters };
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const myLocation = useMyLocation();
   const place = findPlace(query.place);
   const origin = query.nearMe ? myLocation : place;
@@ -30,6 +31,11 @@ export default function VenueResults() {
     const changed = { ...filters, ...changes };
     setFilters(changed);
     window.history.replaceState(null, "", `/venues?${toQueryString({ ...query, ...changed })}`);
+  }
+
+  function clearFilters() {
+    changeFilters({ days: [], water: "All" });
+    titleRef.current?.focus(); // The button disappears, so keep people's place on the page.
   }
 
   if (!origin) {
@@ -83,7 +89,7 @@ export default function VenueResults() {
                 <Icon name="arrowBack" />
                 Edit search
               </Link>
-              <h1 id="results-title" className="section__title">
+              <h1 ref={titleRef} id="results-title" className="section__title" tabIndex={-1}>
                 Managed venues near {nearLabel}
               </h1>
               <p className="muted" role="status">
@@ -161,7 +167,7 @@ export default function VenueResults() {
                 <button
                   type="button"
                   className="button button--primary"
-                  onClick={() => changeFilters({ days: [], water: "All" })}
+                  onClick={clearFilters}
                 >
                   Clear filters
                 </button>
