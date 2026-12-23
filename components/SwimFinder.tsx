@@ -1,9 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import DayPicker from "@/components/DayPicker";
-import HeroBackdrop from "@/components/HeroBackdrop";
 import Icon from "@/components/Icon";
 import { PLACES } from "@/data/places";
 import { getMyLocation, saveMyLocation } from "@/lib/myLocation";
@@ -15,6 +15,7 @@ import {
   toQueryString,
   type SearchQuery,
 } from "@/lib/searchQuery";
+import lakeSwimmer from "@/photos/lake-swimmer.jpg";
 
 const MY_LOCATION = "Your location";
 
@@ -87,8 +88,17 @@ export default function SwimFinder({ initial = EMPTY_QUERY }: { initial?: Search
 
   return (
     <section id="find" className="hero" aria-labelledby="hero-title">
-      <div className="hero__banner">
-        <HeroBackdrop />
+      <div className="hero__banner hero__banner--photo">
+        <Image
+          className="hero__photo"
+          src={lakeSwimmer}
+          alt="A swimmer in a wide, calm lake surrounded by hills"
+          fill
+          sizes="(max-width: 767px) 200vw, 100vw"
+          loading="eager"
+          fetchPriority="high"
+          placeholder="blur"
+        />
         <div className="container hero__intro">
           <p className="eyebrow">Cold water, warm welcome</p>
           <h1 id="hero-title" className="hero__title">

@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Icon, { type IconName } from "@/components/Icon";
+import groupSwim from "@/photos/group-swim.jpg";
 
 const TIPS: { icon: IconName; text: string }[] = [
   {
@@ -24,6 +26,13 @@ export default function SafetyTips() {
             </h2>
             <p className="safety__kicker">Essential cold-water habits</p>
           </header>
+          <Image
+            className="safety__photo"
+            src={groupSwim}
+            alt="A group swimming together below misty hills, with bright caps and tow floats and a small boat nearby"
+            sizes="(max-width: 1023px) 100vw, 60rem"
+            placeholder="blur"
+          />
           <ul className="safety__list">
             {TIPS.map((tip) => (
               <li key={tip.text} className="safety__tip">
