@@ -30,7 +30,7 @@
   --color-outline-variant: light-dark(#bec8ca, #364446);
   --color-teal-wash: light-dark(#dff4f4, #12292b); /* secondary tint at about a third strength */
   --color-teal-outline: light-dark(rgb(0 81 89 / 0.22), rgb(132 210 217 / 0.22));
-  --color-footer: light-dark(#005159, #0a2c30);
+  --color-footer: light-dark(#005159, #0a1011);
   --color-scene-dim: light-dark(transparent, rgb(15 23 22 / 0.4)); /* softens artwork in dark mode */
 
   /* Typography: the font variables come from next/font in app/layout.tsx */
