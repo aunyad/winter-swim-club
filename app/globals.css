@@ -1,28 +1,37 @@
 /* ==========================================================================
    Design tokens
    ========================================================================== */
+/* Every colour is light-dark(light mode, dark mode). The page follows the device
+   unless the visitor picks a mode with the switch in the header (lib/theme.ts). */
 :root {
+  color-scheme: light dark;
+
   /* Brand palette: deep winter teal with a warm safety accent */
-  --color-primary: #005159;
-  --color-primary-hover: #0e6b74;
-  --color-secondary-tint: #b5e9eb;
-  --color-on-secondary-tint: #1f5254;
-  --color-warm: #783600;
-  --color-warm-tint: #ffede5;
-  --color-warm-border: #d4793b;
-  --color-error: #ba1a1a;
-  --color-error-tint: #ffdad6;
+  --color-primary: light-dark(#005159, #84d2d9);
+  --color-on-primary: light-dark(#ffffff, #00363c);
+  --color-primary-hover: light-dark(#0e6b74, #a5e4e9);
+  --color-secondary-tint: light-dark(#b5e9eb, #1f4c50);
+  --color-on-secondary-tint: light-dark(#1f5254, #c3eef0);
+  --color-warm: light-dark(#783600, #ffb68a);
+  --color-on-warm: light-dark(#ffffff, #4a2000);
+  --color-warm-tint: light-dark(#ffede5, #33211a);
+  --color-warm-border: light-dark(#d4793b, #a5633a);
+  --color-error: light-dark(#ba1a1a, #ffb4ab);
+  --color-error-tint: light-dark(#ffdad6, #5c1412);
+  --color-on-error-tint: light-dark(#93000a, #ffdad6);
 
   /* Surfaces and text */
-  --color-background: #f5faf9;
-  --color-surface: #ffffff;
-  --color-surface-low: #eff5f3;
-  --color-text: #171d1c;
-  --color-muted: #3f484a;
-  --color-outline: #6f797a;
-  --color-outline-variant: #bec8ca;
-  --color-teal-wash: #dff4f4; /* secondary tint at about a third strength */
-  --color-teal-outline: rgb(0 81 89 / 0.22);
+  --color-background: light-dark(#f5faf9, #0f1716);
+  --color-surface: light-dark(#ffffff, #182221);
+  --color-surface-low: light-dark(#eff5f3, #202c2b);
+  --color-text: light-dark(#171d1c, #e1e8e6);
+  --color-muted: light-dark(#3f484a, #b4c0c1);
+  --color-outline: light-dark(#6f797a, #869293);
+  --color-outline-variant: light-dark(#bec8ca, #364446);
+  --color-teal-wash: light-dark(#dff4f4, #12292b); /* secondary tint at about a third strength */
+  --color-teal-outline: light-dark(rgb(0 81 89 / 0.22), rgb(132 210 217 / 0.22));
+  --color-footer: light-dark(#005159, #0a2c30);
+  --color-scene-dim: light-dark(transparent, rgb(15 23 22 / 0.4)); /* softens artwork in dark mode */
 
   /* Typography: the font variables come from next/font in app/layout.tsx */
   --font-serif: var(--font-gelasio), Georgia, serif;
@@ -35,11 +44,27 @@
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-full: 999px;
-  --shadow: 0 1px 2px rgb(23 29 28 / 0.06), 0 6px 18px rgb(23 29 28 / 0.08);
+  --shadow:
+    0 1px 2px light-dark(rgb(23 29 28 / 0.06), rgb(0 0 0 / 0.3)),
+    0 6px 18px light-dark(rgb(23 29 28 / 0.08), rgb(0 0 0 / 0.35));
   --transition: 120ms ease-out;
 
   --container: 72rem;
   --container-narrow: 64rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media print {
+  :root {
+    color-scheme: light !important;
+  }
 }
 
 /* ==========================================================================
@@ -105,7 +130,7 @@ h2 {
   z-index: 100;
   padding: 0.75rem 1rem;
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
   border-radius: var(--radius);
   font-weight: 700;
   transition: top var(--transition);
@@ -184,13 +209,13 @@ h2 {
   width: 2.5rem;
   height: 2.5rem;
   background: var(--color-warm);
-  color: #fff;
+  color: var(--color-on-warm);
 }
 
 .icon-disc--warm-tint {
   width: 2rem;
   height: 2rem;
-  background: rgb(120 54 0 / 0.15);
+  background: color-mix(in srgb, var(--color-warm) 15%, transparent);
   color: var(--color-warm);
 }
 
@@ -225,7 +250,7 @@ h2 {
 
 .button--primary {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .button--primary:hover:not(:disabled) {
@@ -284,7 +309,7 @@ h2 {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(245 250 249 / 0.94);
+  background: color-mix(in srgb, var(--color-background) 94%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-outline-variant);
 }
@@ -350,12 +375,11 @@ h2 {
   color: var(--color-primary);
 }
 
-.menu-button {
-  display: none;
+.icon-button {
+  display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  margin-right: -0.6rem; /* lines the icon up with the page edge */
   padding: 0;
   border: 0;
   border-radius: var(--radius);
@@ -367,9 +391,17 @@ h2 {
 
 /* Only for a mouse: on touch screens the tint would stick after a tap. */
 @media (hover: hover) {
-  .menu-button:hover {
+  .icon-button:hover {
     background: var(--color-teal-wash);
   }
+}
+
+.site-nav {
+  margin-left: auto;
+}
+
+.menu-button {
+  display: none;
 }
 
 .menu-button .icon {
@@ -377,10 +409,37 @@ h2 {
   height: 1.6rem;
 }
 
+/* Lines the last icon up with the page edge */
+.menu-button,
+.theme-toggle {
+  margin-right: -0.6rem;
+}
+
+/* The moon and sun share one spot. The one for the other mode is see-through. */
+.theme-toggle .icon {
+  grid-area: 1 / 1;
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke: light-dark(currentColor, transparent);
+}
+
+.theme-toggle .icon + .icon {
+  stroke: light-dark(transparent, currentColor);
+}
+
 /* Small screens: the links collapse into a menu that drops over the page. */
 @media (max-width: 767px) {
+  .site-header__inner {
+    column-gap: 0;
+  }
+
   .menu-button {
     display: grid;
+    order: 1;
+  }
+
+  .theme-toggle {
+    margin-inline: auto 0;
   }
 
   .site-nav {
@@ -479,8 +538,8 @@ h2 {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgb(181 233 235 / 0.45),
-    rgb(245 250 249 / 0.6) 50%,
+    color-mix(in srgb, var(--color-secondary-tint) 45%, transparent),
+    color-mix(in srgb, var(--color-background) 60%, transparent) 50%,
     var(--color-background)
   );
 }
@@ -492,12 +551,14 @@ h2 {
 }
 
 .hero__banner--photo::after {
-  background: linear-gradient(
-    to bottom,
-    rgb(245 250 249 / 0.8),
-    rgb(245 250 249 / 0.72) 55%,
-    rgb(245 250 249 / 0) 80%
-  );
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-background) 80%, transparent),
+      color-mix(in srgb, var(--color-background) 72%, transparent) 55%,
+      transparent 80%
+    ),
+    var(--color-scene-dim);
 }
 
 .hero__photo {
@@ -537,7 +598,7 @@ h2 {
   padding: 0.3rem 1rem;
   border: 1px solid var(--color-teal-outline);
   border-radius: var(--radius-full);
-  background: rgb(181 233 235 / 0.9);
+  background: color-mix(in srgb, var(--color-secondary-tint) 90%, transparent);
   color: var(--color-on-secondary-tint);
   font-size: 0.75rem;
   font-weight: 700;
@@ -630,7 +691,7 @@ h2 {
 }
 
 .field__error {
-  color: #93000a;
+  color: var(--color-on-error-tint);
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -709,7 +770,8 @@ h2 {
 .input--select {
   appearance: none;
   padding-right: 2.25rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23171D1C'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E");
+  /* This grey shows up in both modes: an image can't use the colours above. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%237A8586'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.7rem center;
   background-size: 1.1rem;
@@ -745,7 +807,7 @@ h2 {
   padding: 0.75rem 1rem;
   border-radius: var(--radius);
   background: var(--color-error-tint);
-  color: #93000a;
+  color: var(--color-on-error-tint);
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -812,7 +874,7 @@ h2 {
 .chip__input:checked + .chip__label {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .chip:hover .chip__input:checked + .chip__label {
@@ -1126,6 +1188,11 @@ h2 {
   display: grid;
   align-items: center;
   gap: 1.5rem;
+}
+
+/* A veil over the drawings, clear in light mode */
+.scene-dim {
+  fill: var(--color-scene-dim);
 }
 
 .venue-scene {
@@ -1476,7 +1543,7 @@ h2 {
   padding: 0.25rem 0.9rem;
   border: 1px solid var(--color-warm-border);
   border-radius: var(--radius-full);
-  background: rgb(255 255 255 / 0.8);
+  background: light-dark(rgb(255 255 255 / 0.8), rgb(0 0 0 / 0.25));
   color: var(--color-warm);
   font-size: 0.8rem;
   font-weight: 700;
@@ -1559,6 +1626,11 @@ h2 {
 
 .policy__body > * + h2 {
   margin-top: 2.25rem;
+}
+
+.policy__body h3 {
+  margin-top: 1.5rem;
+  font-size: 1rem;
 }
 
 .policy__body p + p,
@@ -1714,7 +1786,7 @@ h2 {
    ========================================================================== */
 .site-footer {
   padding-block: 2.5rem 1.5rem;
-  background: var(--color-primary);
+  background: var(--color-footer);
   color: #fff;
 }
 

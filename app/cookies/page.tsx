@@ -12,7 +12,7 @@ export default function CookiesPage() {
     <PolicyPage
       title="Cookie Policy"
       summary="Winter Swim Club doesn't use cookies, so there is no cookie banner to deal with."
-      updated="18 December 2026"
+      updated="23 December 2026"
     >
       <h2>What cookies are</h2>
       <p>
@@ -22,9 +22,12 @@ export default function CookiesPage() {
 
       <h2>What we keep in your browser</h2>
       <p>
-        We use one similar technology, called session storage, and only if you choose &ldquo;Use my
-        location&rdquo;.
+        We use two similar technologies, called session storage and local storage, and only when you
+        use one of the features below. What they hold stays on your device and isn&apos;t sent to
+        us.
       </p>
+
+      <h3>If you choose &ldquo;Use my location&rdquo;</h3>
       <dl className="policy__facts">
         <div>
           <dt>Name</dt>
@@ -46,14 +49,36 @@ export default function CookiesPage() {
         </div>
       </dl>
       <p>
-        It stays on your device and isn&apos;t sent to us. Our{" "}
-        <Link href="/privacy">Privacy Policy</Link> explains more about your location.
+        Our <Link href="/privacy">Privacy Policy</Link> explains more about your location.
       </p>
+
+      <h3>If you switch between light and dark mode</h3>
+      <dl className="policy__facts">
+        <div>
+          <dt>Name</dt>
+          <dd>
+            <code>winter-swim-club:theme</code>
+          </dd>
+        </div>
+        <div>
+          <dt>What it holds</dt>
+          <dd>The mode you picked, if it differs from your device&apos;s setting</dd>
+        </div>
+        <div>
+          <dt>Why we need it</dt>
+          <dd>To show the site the way you chose on your next visit</dd>
+        </div>
+        <div>
+          <dt>How long it lasts</dt>
+          <dd>Until you switch back, or clear this site&apos;s data</dd>
+        </div>
+      </dl>
 
       <h2>Removing it</h2>
       <p>
-        Close the tab, or clear this site&apos;s data in your browser&apos;s settings. The site
-        still works without it: just search by town or city instead.
+        Closing the tab removes your location. To remove everything, clear this site&apos;s data in
+        your browser&apos;s settings. The site still works without it: search by town or city
+        instead, and it will follow your device&apos;s light or dark setting.
       </p>
 
       <h2>Other websites</h2>

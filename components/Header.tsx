@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import LogoMark from "@/components/LogoMark";
+import ThemeToggle from "@/components/ThemeToggle";
 import { SITE_LINKS } from "@/lib/navigation";
 
 export default function Header() {
@@ -46,7 +47,7 @@ export default function Header() {
         <button
           ref={menuButtonRef}
           type="button"
-          className="menu-button"
+          className="icon-button menu-button"
           aria-label="Menu"
           aria-expanded={menuOpen}
           aria-controls="main-nav"
@@ -74,6 +75,7 @@ export default function Header() {
             ))}
           </ul>
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   );

@@ -121,6 +121,7 @@ export default function VenueScene({ type }: { type: VenueType }) {
       <rect width="640" height="360" fill="url(#scene-sky)" />
       <circle cx="450" cy="112" r="34" fill="#FBE7D2" />
       {SCENES[type]}
+      <rect className="scene-dim" width="640" height="360" />
     </svg>
   );
 }

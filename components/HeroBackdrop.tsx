@@ -36,6 +36,7 @@ export default function HeroBackdrop() {
         <path d="M960 330h160M1000 350h90M1020 368h50" />
         <path d="M180 342h120M520 372h80M1260 344h70" />
       </g>
+      <rect className="scene-dim" width="1440" height="420" />
     </svg>
   );
 }
