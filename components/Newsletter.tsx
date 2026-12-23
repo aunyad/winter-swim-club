@@ -88,7 +88,7 @@ export default function Newsletter() {
                 as our <Link href="/privacy#newsletter-details">Privacy Policy</Link> explains.
               </p>
             </div>
-            <p className="finder__error newsletter__error" role="alert">
+            <p className="finder__error" role="alert">
               {state.status === "failed" &&
                 "Sorry, we can't take newsletter sign-ups at the moment. Your details haven't been saved."}
             </p>

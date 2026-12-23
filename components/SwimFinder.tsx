@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import DayPicker from "@/components/DayPicker";
 import Icon from "@/components/Icon";
 import { PLACES } from "@/data/places";
@@ -32,6 +32,13 @@ export default function SwimFinder({ initial = EMPTY_QUERY }: { initial?: Search
   const [radius, setRadius] = useState(initial.radius);
   const [error, setError] = useState("");
   const [locating, setLocating] = useState(false);
+  const locationRef = useRef<HTMLInputElement>(null);
+
+  // Every problem is fixed by typing a place, so take people to the box.
+  function showError(message: string) {
+    setError(message);
+    locationRef.current?.focus();
+  }
 
   function showResults(where: Pick<SearchQuery, "place" | "nearMe">) {
     const query = toQueryString({ ...where, radius, days, water: "All" });
@@ -50,7 +57,7 @@ export default function SwimFinder({ initial = EMPTY_QUERY }: { initial?: Search
     }
     const place = findPlace(locationText);
     if (!place) {
-      setError(
+      showError(
         locationText.trim()
           ? `We don't know "${locationText.trim()}" yet. Try a nearby town or city from the list, or use your current location.`
           : "Enter a town or city, or use your current location.",
@@ -63,7 +70,7 @@ export default function SwimFinder({ initial = EMPTY_QUERY }: { initial?: Search
 
   function searchNearMe() {
     if (!("geolocation" in navigator)) {
-      setError("Your browser can't share its location. Please type a town or city instead.");
+      showError("Your browser can't share its location. Please type a town or city instead.");
       return;
     }
     setLocating(true);
@@ -72,7 +79,7 @@ export default function SwimFinder({ initial = EMPTY_QUERY }: { initial?: Search
       ({ coords }) => {
         setLocating(false);
         if (!saveMyLocation({ lat: coords.latitude, lng: coords.longitude })) {
-          setError("Your browser is blocking storage. Please type a town or city instead.");
+          showError("Your browser is blocking storage. Please type a town or city instead.");
           return;
         }
         setLocationText(MY_LOCATION);
@@ -80,7 +87,7 @@ export default function SwimFinder({ initial = EMPTY_QUERY }: { initial?: Search
       },
       () => {
         setLocating(false);
-        setError("We couldn't get your location. Please type a town or city instead.");
+        showError("We couldn't get your location. Please type a town or city instead.");
       },
       { timeout: 10000 },
     );
@@ -134,16 +141,18 @@ export default function SwimFinder({ initial = EMPTY_QUERY }: { initial?: Search
                 <div className="input-wrap">
                   <Icon name="pin" />
                   <input
+                    ref={locationRef}
                     id="location"
                     name="place"
                     className="input input--icon"
                     type="text"
+                    required
                     list={placesListId}
                     autoComplete="address-level2"
                     placeholder="e.g. Bristol"
                     value={locationText}
                     onChange={(event) => setLocationText(event.target.value)}
-                    aria-describedby={error ? "finder-error" : "location-hint"}
+                    aria-describedby={error ? "finder-error location-hint" : "location-hint"}
                     aria-invalid={error ? true : undefined}
                   />
                 </div>
@@ -157,6 +166,9 @@ export default function SwimFinder({ initial = EMPTY_QUERY }: { initial?: Search
                   {locating ? "Finding you…" : "Use my location"}
                 </button>
               </div>
+              <p id="finder-error" className="finder__error" role="alert">
+                {error}
+              </p>
               <datalist id={placesListId}>
                 {PLACES.map((place) => (
                   <option key={place.name} value={place.name} />
@@ -199,10 +211,6 @@ export default function SwimFinder({ initial = EMPTY_QUERY }: { initial?: Search
               </button>
             </div>
           </form>
-
-          <p id="finder-error" className="finder__error" role="alert">
-            {error}
-          </p>
         </div>
       </div>
     </section>
